@@ -1,14 +1,26 @@
 h1{
     color: aqua;
-    background-color: red
-
+    background-color: red;
+    text-shadow: 2px 2px 5px rgb(7,7,7)
+    
+}
+body{
+    color:brown
 }
 p {
-    color: red
+    color: red;
+    font-size: 1rem;
+    text-align: left;
 }
 #heading-one{
     color: green;
 }
-. text-color-yellow{
-    color: yellow; ;
+.text-color-yellow{
+    color: yellow;;
+}
+.primary-color{
+    color: rgb(255,119,56);
+}
+.primary-color-background{
+    background-color: rgb(47, 199, 20);
 }
