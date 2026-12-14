@@ -1,0 +1,570 @@
+
+
+/* Variables */
+:root {
+  --ink: #1c1b19;
+  --paper: #f7f4ee;
+  --muted: #6b665d;
+  --rule: #d9d3c7;
+  --accent: #b3261e;      /* what we call a newsroom red */
+  --card: #ffffff;        
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --max: 1000px;
+}
+
+/* These design choices have been inspired by what journalists and writers have on theirs
+  (they usually use more neutral colours with serif fonts).
+  Since I prefer serif fonts, I chose the traditional TNR,
+  and thought a pop of red would compliment the otherwise basic aesthetic nicely. */
+
+/* Reset & base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.accordion-flush {
+  width: 100%;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.accordion-item {
+  border-bottom: 1px solid #e5e7eb; /* Subtle bottom divider */
+  border-radius: 0;
+}
+
+/* Remove the default browser disclosure triangle */
+.accordion-header {
+  list-style: none;
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.accordion-header::-webkit-details-marker {
+  display: none;
+}
+
+/* Custom plus/minus indicator */
+.accordion-header::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #6b7280;
+  transition: transform 0.2s ease;
+}
+
+.accordion-item[open] .accordion-header::after {
+  content: "−";
+}
+
+/* Hover state */
+.accordion-header:hover {
+  color: #2563eb;
+}
+
+/* Content area */
+.accordion-body {
+  padding-bottom: 1rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.accordion-body p {
+  margin: 0;
+}
+
+/* ========================================================================
+   G. CARDS, ACCORDIONS, MODALS, AND LIST GROUPS
+   ======================================================================== */
+/* Cards: surface background, border colour and large corner radius. */
+.card {
+  --bs-card-bg: var(--site-surface);
+  --bs-card-border-color: var(--site-border);
+  --bs-card-border-radius: var(--site-radius-lg);
+}
+.card-header { background-color: var(--site-surface-muted); }
+
+/* Accordion panels: surfaces/borders and expanded/focus states; EDIT HERE (0.1): expanded panel tint opacity. */
+.accordion {
+  --bs-accordion-bg: var(--site-surface);
+  --bs-accordion-border-color: var(--site-border);
+  --bs-accordion-border-radius: var(--site-radius);
+  --bs-accordion-btn-focus-border-color: var(--site-primary);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem var(--site-focus-ring);
+  --bs-accordion-active-bg: rgba(var(--site-primary-rgb), 0.1);
+  --bs-accordion-active-color: var(--site-primary-hover);
+}
+
+
+/* Modal dialog surface, border and large corner radius. */
+.modal-content {
+  --bs-modal-bg: var(--site-surface);
+  --bs-modal-border-radius: var(--site-radius-lg);
+  --bs-modal-border-color: var(--site-border);
+}
+/* List groups: border and selected item primary highlight. */
+.list-group {
+  --bs-list-group-border-color: var(--site-border);
+  --bs-list-group-active-bg: var(--site-primary);
+  --bs-list-group-active-border-color: var(--site-primary);
+}
+
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { font-weight: normal; line-height: 1.2; }
+h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+h2 { font-size: 1.9rem; margin-bottom: 1rem; }
+h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+
+p { margin-bottom: 1rem; }
+
+.container {
+  width: 90%;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+/* Header & navigation */
+.site-header {
+  border-bottom: 3px double var(--ink);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  color: var(--ink);
+  letter-spacing: .02em;
+}
+.logo:hover { text-decoration: none; color: var(--accent); }
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+  font-family: var(--sans);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.nav-list a {
+  color: var(--ink);
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+.nav-list a:hover,
+.nav-list a.active {
+  text-decoration: none;
+  border-bottom-color: var(--accent);
+}
+
+/* Generic sections */
+main { padding: 3.5rem 0 4rem; }
+
+.kicker {
+  font-family: var(--sans);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+
+.lead { font-size: 1.3rem; color: var(--muted); }
+
+.section { margin-bottom: 3.5rem; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 3rem 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  padding: .8rem 1.4rem;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+
+/* Home */
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  min-height: 60vh;
+}
+.hero h1 { font-size: 3.4rem; }
+
+.hero-photo {
+  aspect-ratio: 4 / 5;
+  background: var(--rule);
+  border: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+}
+.about-grid aside {
+  border-top: 3px solid var(--ink);
+  padding-top: 1rem;
+  font-family: var(--sans);
+  font-size: .9rem;
+}
+.about-grid aside ul { list-style: none; }
+.about-grid aside li { padding: .4rem 0; border-bottom: 1px solid var(--rule); }
+
+.link-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+.link-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 1.4rem;
+  color: var(--ink);
+  transition: border-color .2s, transform .2s;
+}
+.link-card:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.link-card span {
+  font-family: var(--sans);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+}
+
+/* Portfolio */
+.portfolio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin: 1.5rem 0 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.portfolio-section {
+  scroll-margin-top: 110px; /* keeps headings visible below sticky header */
+  margin-bottom: 4rem;
+}
+
+.portfolio-section > h2 {
+  border-top: 3px solid var(--ink);
+  padding-top: .8rem;
+}
+
+.articles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.article-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.article-card .meta {
+  font-family: var(--sans);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-bottom: .6rem;
+}
+.article-card p { font-size: .95rem; flex-grow: 1; }
+.article-card .read {
+  font-family: var(--sans);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.media-thumb {
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -1.5rem -1.5rem 1rem;
+  font-family: var(--sans);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.back-top {
+  font-family: var(--sans);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  display: inline-block;
+  margin-top: 1.2rem;
+}
+
+/* Education & Experience (CV) */
+.cv-section h2 {
+  border-top: 3px solid var(--ink);
+  padding-top: .8rem;
+}
+
+.cv-entry {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cv-entry .dates {
+  font-family: var(--sans);
+  font-size: .85rem;
+  color: var(--muted);
+}
+.cv-entry .org { font-style: italic; color: var(--muted); margin-bottom: .5rem; }
+.cv-entry ul { margin-left: 1.2rem; font-size: .95rem; }
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  list-style: none;
+}
+.skills li {
+  font-family: var(--sans);
+  font-size: .8rem;
+  padding: .4rem .9rem;
+  border: 1px solid var(--ink);
+}
+
+/* Contact */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 3rem;
+}
+
+.contact-info p { margin-bottom: .4rem; }
+.contact-info .email {
+  font-size: 1.3rem;
+  display: inline-block;
+  margin: .5rem 0 1.5rem;
+}
+
+.contact-form {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  padding: 2rem;
+}
+
+.form-group { margin-bottom: 1.2rem; }
+
+.contact-form label {
+  display: block;
+  font-family: var(--sans);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: .4rem;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: .75rem;
+  font-family: var(--serif);
+  font-size: 1rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.contact-form textarea { min-height: 160px; resize: vertical; }
+
+/* Footer */
+.site-footer {
+  border-top: 3px double var(--ink);
+  padding: 2rem 0;
+  font-family: var(--sans);
+  font-size: .8rem;
+  color: var(--muted);
+}
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  body { font-size: 17px; }
+  h1, .hero h1 { font-size: 2.3rem; }
+  .hero,
+  .about-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+  .hero-photo { max-width: 320px; }
+  .link-cards { grid-template-columns: 1fr; }
+  .cv-entry { grid-template-columns: 1fr; gap: .3rem; }
+  .site-header { position: static; }
+  .nav-list { gap: 1rem; }
+}
+
+/* ========================================================================
+   H. TABLES, PAGINATION, PROGRESS, BADGES, AND ALERTS
+   ======================================================================== */
+/* All Bootstrap tables: default text and grid border colours. */
+.table {
+  --bs-table-color: var(--site-text);
+  --bs-table-border-color: var(--site-border);
+}
+/* Primary-tinted tables: EDIT HERE (0.12–0.22): background, stripe, hover and active tint strengths. */
+.table-primary {
+  --bs-table-bg: rgba(var(--site-primary-rgb), 0.12);
+  --bs-table-border-color: rgba(var(--site-primary-rgb), 0.25);
+  --bs-table-color: var(--site-text);
+  --bs-table-striped-bg: rgba(var(--site-primary-rgb), 0.17);
+  --bs-table-hover-bg: rgba(var(--site-primary-rgb), 0.2);
+  --bs-table-active-bg: rgba(var(--site-primary-rgb), 0.22);
+}
+/* Pagination controls: link, hover, focus and active colours. */
+.pagination {
+  --bs-pagination-color: var(--site-primary);
+  --bs-pagination-hover-color: var(--site-primary-hover);
+  --bs-pagination-focus-color: var(--site-primary);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem var(--site-focus-ring);
+  --bs-pagination-active-bg: var(--site-primary);
+  --bs-pagination-active-border-color: var(--site-primary);
+}
+.progress { --bs-progress-bg: var(--site-surface-muted); }
+.progress-bar { background-color: var(--site-primary); }
+.badge { font-weight: 600; }
+/* Primary alert box: EDIT HERE (0.1 and 0.25): tint and border opacity. */
+.alert-primary {
+  --bs-alert-color: var(--site-primary-hover);
+  --bs-alert-bg: rgba(var(--site-primary-rgb), 0.1);
+  --bs-alert-border-color: rgba(var(--site-primary-rgb), 0.25);
+  --bs-alert-link-color: var(--site-primary-hover);
+}
+
+/* ========================================================================
+   J. ACCESSIBILITY AND MOTION
+   ======================================================================== */
+/* Accessibility: minimizes animations for users who request reduced motion; normally leave unchanged. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* Base container & reset */
+progress {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 12px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: #d9d3c7; /* Track color for Firefox */
+}
+
+/* Track color (Chrome, Safari, Edge) */
+progress::-webkit-progress-bar {
+  background-color: #d9d3c7;
+  border-radius: 999px;
+}
+
+/* Fill color (Chrome, Safari, Edge) */
+progress::-webkit-progress-value {
+  background-color: #b3261e;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Fill color (Firefox) */
+progress::-moz-progress-bar {
+  background-color: #b3261e;
+  border-radius: 999px;
+}
