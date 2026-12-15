@@ -460,43 +460,6 @@ hr {
 }
 
 /* ========================================================================
-   H. TABLES, PAGINATION, PROGRESS, BADGES, AND ALERTS
-   ======================================================================== */
-/* All Bootstrap tables: default text and grid border colours. */
-.table {
-  --bs-table-color: var(--site-text);
-  --bs-table-border-color: var(--site-border);
-}
-/* Primary-tinted tables: EDIT HERE (0.12–0.22): background, stripe, hover and active tint strengths. */
-.table-primary {
-  --bs-table-bg: rgba(var(--site-primary-rgb), 0.12);
-  --bs-table-border-color: rgba(var(--site-primary-rgb), 0.25);
-  --bs-table-color: var(--site-text);
-  --bs-table-striped-bg: rgba(var(--site-primary-rgb), 0.17);
-  --bs-table-hover-bg: rgba(var(--site-primary-rgb), 0.2);
-  --bs-table-active-bg: rgba(var(--site-primary-rgb), 0.22);
-}
-/* Pagination controls: link, hover, focus and active colours. */
-.pagination {
-  --bs-pagination-color: var(--site-primary);
-  --bs-pagination-hover-color: var(--site-primary-hover);
-  --bs-pagination-focus-color: var(--site-primary);
-  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem var(--site-focus-ring);
-  --bs-pagination-active-bg: var(--site-primary);
-  --bs-pagination-active-border-color: var(--site-primary);
-}
-.progress { --bs-progress-bg: var(--site-surface-muted); }
-.progress-bar { background-color: var(--site-primary); }
-.badge { font-weight: 600; }
-/* Primary alert box: EDIT HERE (0.1 and 0.25): tint and border opacity. */
-.alert-primary {
-  --bs-alert-color: var(--site-primary-hover);
-  --bs-alert-bg: rgba(var(--site-primary-rgb), 0.1);
-  --bs-alert-border-color: rgba(var(--site-primary-rgb), 0.25);
-  --bs-alert-link-color: var(--site-primary-hover);
-}
-
-/* ========================================================================
    J. ACCESSIBILITY AND MOTION
    ======================================================================== */
 /* Accessibility: minimizes animations for users who request reduced motion; normally leave unchanged. */
