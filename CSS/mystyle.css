@@ -430,34 +430,6 @@ hr {
 
 .form-group { margin-bottom: 1.2rem; }
 
-.contact-form label {
-  display: block;
-  font-family: var(--sans);
-  font-size: .75rem;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  margin-bottom: .4rem;
-}
-
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  width: 100%;
-  padding: .75rem;
-  font-family: var(--serif);
-  font-size: 1rem;
-  border: 1px solid var(--rule);
-  background: var(--paper);
-  color: var(--ink);
-}
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-.contact-form textarea { min-height: 160px; resize: vertical; }
-
 /* Footer */
 .site-footer {
   border-top: 3px double var(--ink);
